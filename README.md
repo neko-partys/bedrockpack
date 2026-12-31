@@ -6,7 +6,7 @@ https://github.com/AkmalFairuz/bedrockpack/releases/
 
 ## Usage
 
-#### Decrypt the resource pack using the given key
+#### Decrypt the resource pack using the given key 
 ```
 bedrockpack decrypt <path to resource pack> <key>
 ```
