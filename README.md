@@ -11,7 +11,7 @@ https://github.com/AkmalFairuz/bedrockpack/releases/
 bedrockpack decrypt <path to resource pack> <key>
 ```
 
-#### Encrypt the resource pack using either the given key or a generated key
+#### Encrypt the resource pack using either the given key or a generated key 
 - Automatically minify all the JSON files
 - Automatically regenerate the UUID of the resource pack in manifest.json
 - Automatically compress .png files with the best compression level.
