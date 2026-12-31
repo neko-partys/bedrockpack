@@ -4,6 +4,7 @@
 name: Go Build Binaries
 
 on:
+  push:
   release:
     types: [created]
 
@@ -12,8 +13,24 @@ permissions:
     packages: write
 
 jobs:
+  build:
+    name: Test and build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-go@v5
+      with:
+        go-version-file: go.mod
+        cache: true
+    - run: go test ./...
+    - run: go build ./...
+
   release-linux-amd64:
     name: release linux/amd64
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
@@ -24,6 +41,7 @@ jobs:
         goarch: amd64
   release-windows-amd64:
       name: release windows/amd64
+      if: github.event_name == 'release'
       runs-on: ubuntu-latest
       steps:
       - uses: actions/checkout@v4
@@ -35,6 +53,7 @@ jobs:
   
   release-linux-arm64:
       name: release linux/arm64
+      if: github.event_name == 'release'
       runs-on: ubuntu-latest
       steps:
       - uses: actions/checkout@v4
@@ -45,6 +64,7 @@ jobs:
           goarch: arm64
   release-darwin-arm64:
       name: release darwin/arm64
+      if: github.event_name == 'release'
       runs-on: ubuntu-latest
       steps:
       - uses: actions/checkout@v4
